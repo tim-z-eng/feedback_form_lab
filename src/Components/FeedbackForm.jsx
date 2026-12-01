@@ -6,7 +6,8 @@ const FeedbackForm = () => {
     const [formData, setFormData] = useState({
         name: '',
         email: '',
-        feedback: ''
+        feedback: '',
+        rating: ''
     });
 
     const handleChange = (event) => {
@@ -23,6 +24,7 @@ const FeedbackForm = () => {
             Name: ${formData.name}
             Email: ${formData.email}
             Feedback: ${formData.feedback}
+            Rating : ${formData.rating}
         `;
         const isConfirmed = window.confirm(`Please confirm your details:\n\n${confirmationMessage}`);
         if (isConfirmed) {
@@ -30,7 +32,8 @@ const FeedbackForm = () => {
             setFormData({
                 name: '',
                 email: '',
-                feedback: ''
+                feedback: '',
+                rating:''
             });
             alert('Thank you for your valuable feedback!');
         }
@@ -67,6 +70,53 @@ const FeedbackForm = () => {
             value={formData.feedback}
             onChange={handleChange}
         ></textarea>
+
+        <p>Rate Us:</p>
+
+        <p>
+        <input
+            type = 'radio'
+            name = 'rating'
+            value= '1'
+            onChange={handleChange}
+        /> 1
+        </p>
+
+        <p>
+        <input
+            type = 'radio'
+            name = 'rating'
+            value= '2'
+            onChange={handleChange}
+        /> 2
+        </p>
+
+        <p>
+        <input
+            type = 'radio'
+            name = 'rating'
+            value= '3'
+            onChange={handleChange}
+        /> 3
+        </p>
+
+        <p>
+        <input
+            type = 'radio'
+            name = 'rating'
+            value= '4'
+            onChange={handleChange}
+        /> 4
+        </p>
+
+        <p>
+        <input
+            type = 'radio'
+            name = 'rating'
+            value= '5'
+            onChange={handleChange}
+        /> 5
+        </p>
 
         <button type='submit'>Submit Feedback</button>
         
